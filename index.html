@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BLT Design Lab — Built Like This</title>
+<meta name="description" content="Trend research, saying generator, and print-on-demand shirt designer for the Built Like This apparel brand." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Bungee&family=Oswald:wght@400;700&family=Permanent+Marker&family=Righteous&family=Rubik+Mono+One&family=Space+Grotesk:wght@400;500;700&family=Teko:wght@600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-label="Built Like This logo" role="img" fill="none">
+      <rect x="3" y="3" width="42" height="42" rx="4" stroke="currentColor" stroke-width="3"/>
+      <path d="M13 35V13h9a5.5 5.5 0 0 1 0 11h-9m0 0h10.5a5.5 5.5 0 0 1 0 11H13" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+      <path d="M32 13v22" stroke="var(--acid)" stroke-width="3" stroke-linecap="square"/>
+    </svg>
+    <div class="brandtext">
+      <strong>BLT Design Lab</strong>
+      <span>Built Like This</span>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-tab="trend" role="tab">Trend Research</button>
+    <button class="tab" data-tab="ideas" role="tab">Idea Generator</button>
+    <button class="tab" data-tab="designer" role="tab">Shirt Designer</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ===================== TREND RESEARCH ===================== -->
+  <section class="panel is-active" id="tab-trend">
+    <div class="sectionhead">
+      <h1>Trend Research</h1>
+      <p>Open the free research sources, then log every phrase or style worth chasing. Notes are stored in this browser.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h2>One-click sources</h2>
+        <div class="btnrow">
+          <button class="btn" id="openAmazon">Amazon Best Sellers — Novelty Tees</button>
+          <button class="btn" id="openErank">eRank Free Etsy Keyword Tool</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Keyword lookups</h2>
+        <label class="field">
+          <span>Keyword</span>
+          <input id="kw" type="text" placeholder="e.g. gym dad energy" />
+        </label>
+        <div class="btnrow">
+          <button class="btn btn-acid" id="openTrends">Google Trends</button>
+          <button class="btn btn-acid" id="openTikTok">TikTok Search</button>
+        </div>
+        <p class="hint">Both open in a new tab using the keyword above.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Trend notes</h2>
+      <form class="noteform" id="noteForm">
+        <input id="nPhrase" type="text" placeholder="Phrase or style" required />
+        <select id="nSource">
+          <option>Amazon</option><option>Etsy / eRank</option><option>Google Trends</option>
+          <option>TikTok</option><option>Idea Generator</option><option>Other</option>
+        </select>
+        <input id="nDate" type="date" required />
+        <select id="nRating">
+          <option value="5">5 — must print</option><option value="4">4</option>
+          <option value="3" selected>3</option><option value="2">2</option><option value="1">1 — weak</option>
+        </select>
+        <button class="btn btn-acid" type="submit">Add note</button>
+      </form>
+      <div class="tablewrap">
+        <table id="notesTable">
+          <thead><tr><th>Phrase</th><th>Source</th><th>Date</th><th>Rating</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="empty" id="notesEmpty">No notes yet. Add your first trending phrase above.</p>
+      <div class="btnrow">
+        <button class="btn btn-ghost" id="exportNotes">Export CSV</button>
+        <button class="btn btn-ghost btn-danger" id="clearNotes">Clear all notes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== IDEA GENERATOR ===================== -->
+  <section class="panel" id="tab-ideas">
+    <div class="sectionhead">
+      <h1>Idea Generator</h1>
+      <p>Built-in templates and word banks. No API, no cost, unlimited runs.</p>
+    </div>
+    <div class="card">
+      <div class="genrow">
+        <label class="field">
+          <span>Target tribe</span>
+          <input id="tribe" type="text" placeholder="e.g. powerlifters, night-shift nurses, bass anglers" />
+        </label>
+        <label class="field">
+          <span>Tone</span>
+          <select id="tone">
+            <option value="deadpan">Deadpan</option>
+            <option value="bold">Bold</option>
+            <option value="dark">Dark humor</option>
+          </select>
+        </label>
+        <button class="btn btn-acid" id="genBtn">Generate 20</button>
+      </div>
+      <p class="hint">Hit generate again for a fresh batch. Star what works — it drops straight into your trend notes.</p>
+    </div>
+    <div class="ideas" id="ideaList"></div>
+    <div class="btnrow" id="ideaActions" hidden>
+      <button class="btn btn-ghost" id="saveFaves">Save favorites to notes</button>
+      <button class="btn btn-ghost" id="selectNone">Clear selection</button>
+    </div>
+  </section>
+
+  <!-- ===================== SHIRT DESIGNER ===================== -->
+  <section class="panel" id="tab-designer">
+    <div class="sectionhead">
+      <h1>Shirt Designer</h1>
+      <p>Design inside the print box, then export a transparent 4500 × 5400 px PNG at 300 DPI.</p>
+    </div>
+    <div class="studio">
+      <div class="stage">
+        <canvas id="c" width="700" height="800"></canvas>
+      </div>
+      <aside class="tools">
+        <div class="tool">
+          <h3>Shirt color</h3>
+          <div class="swatches">
+            <button class="sw" data-color="#141414" style="--s:#141414" title="Black"></button>
+            <button class="sw" data-color="#f4f4f2" style="--s:#f4f4f2" title="White"></button>
+            <button class="sw" data-color="#b6b8bb" style="--s:#b6b8bb" title="Heather Gray"></button>
+            <button class="sw" data-color="#1c2541" style="--s:#1c2541" title="Navy"></button>
+          </div>
+        </div>
+
+        <div class="tool">
+          <h3>Add</h3>
+          <div class="btnrow">
+            <button class="btn btn-sm" id="addText">Text</button>
+            <button class="btn btn-sm" id="addRect">Rect</button>
+            <button class="btn btn-sm" id="addCircle">Circle</button>
+            <button class="btn btn-sm" id="addLine">Line</button>
+            <button class="btn btn-sm" id="addStar">Star</button>
+          </div>
+          <label class="btn btn-sm btn-ghost filebtn">Upload PNG<input id="upload" type="file" accept="image/png,image/jpeg,image/webp" hidden /></label>
+        </div>
+
+        <div class="tool" id="textTools" hidden>
+          <h3>Selected text</h3>
+          <label class="field"><span>Content</span><input id="tText" type="text" /></label>
+          <label class="field"><span>Font</span>
+            <select id="tFont">
+              <option>Anton</option><option>Archivo Black</option><option>Bebas Neue</option>
+              <option>Bungee</option><option>Oswald</option><option>Permanent Marker</option>
+              <option>Righteous</option><option>Rubik Mono One</option><option>Space Grotesk</option><option>Teko</option>
+            </select>
+          </label>
+          <label class="field range"><span>Size <b id="tSizeV">54</b></span><input id="tSize" type="range" min="10" max="200" value="54" /></label>
+          <label class="field range"><span>Rotation <b id="tRotV">0</b>°</span><input id="tRot" type="range" min="-180" max="180" value="0" /></label>
+          <label class="field range"><span>Curve <b id="tCurveV">0</b></span><input id="tCurve" type="range" min="-100" max="100" value="0" /></label>
+          <label class="field range"><span>Letter spacing <b id="tSpaceV">0</b></span><input id="tSpace" type="range" min="-100" max="600" value="0" /></label>
+        </div>
+
+        <div class="tool" id="colorTools" hidden>
+          <h3>Fill color</h3>
+          <div class="swatches">
+            <button class="fc" data-color="#ffffff" style="--s:#ffffff"></button>
+            <button class="fc" data-color="#000000" style="--s:#000000"></button>
+            <button class="fc" data-color="#d7ff33" style="--s:#d7ff33"></button>
+            <button class="fc" data-color="#ff4d2e" style="--s:#ff4d2e"></button>
+            <button class="fc" data-color="#22d3a6" style="--s:#22d3a6"></button>
+            <button class="fc" data-color="#7c5cff" style="--s:#7c5cff"></button>
+            <button class="fc" data-color="#e8c56a" style="--s:#e8c56a"></button>
+          </div>
+          <label class="field"><span>Custom</span><input id="customColor" type="color" value="#ffffff" /></label>
+        </div>
+
+        <div class="tool">
+          <h3>Layers</h3>
+          <div class="btnrow">
+            <button class="btn btn-sm btn-ghost" id="toFront">Front</button>
+            <button class="btn btn-sm btn-ghost" id="toBack">Back</button>
+            <button class="btn btn-sm btn-ghost" id="dupe">Duplicate</button>
+            <button class="btn btn-sm btn-ghost btn-danger" id="del">Delete</button>
+          </div>
+          <label class="check"><input id="showBox" type="checkbox" checked /> <span>Show print area</span></label>
+        </div>
+
+        <div class="tool">
+          <h3>Designs</h3>
+          <div class="btnrow">
+            <input id="designName" type="text" placeholder="Design name" />
+            <button class="btn btn-sm" id="saveDesign">Save</button>
+          </div>
+          <select id="designList" size="4"></select>
+          <div class="btnrow">
+            <button class="btn btn-sm btn-ghost" id="loadDesign">Load</button>
+            <button class="btn btn-sm btn-ghost btn-danger" id="delDesign">Delete</button>
+            <button class="btn btn-sm btn-ghost" id="clearCanvas">New</button>
+          </div>
+        </div>
+
+        <button class="btn btn-acid btn-big" id="exportPng">Export PNG 4500 × 5400</button>
+        <p class="hint" id="exportHint">Transparent background, 300 DPI, ready for Printful / Printify / Merch.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
