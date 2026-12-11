@@ -170,6 +170,25 @@
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12 });
     Array.prototype.forEach.call(secs, function (s) { s.classList.add('reveal'); io.observe(s); });
   }
+  // 8. No street address on file: drop empty map links and the stray separators
+  if (!(S.business.address || '').trim()) {
+    Array.prototype.forEach.call(document.querySelectorAll('a[href*="google.com/maps"]'), function (a) {
+      var card = a.closest('.card');
+      if (card && card.querySelector('h3') && card.querySelector('h3').textContent === 'Visit') { card.parentNode.removeChild(card); return; }
+      var prev = a.previousSibling;
+      if (prev && prev.nodeType === 3 && /\u00b7\s*$/.test(prev.nodeValue)) prev.nodeValue = prev.nodeValue.replace(/\s*\u00b7\s*$/, '');
+      a.parentNode.removeChild(a);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.foot p'), function (p) {
+      var last = null;
+      Array.prototype.slice.call(p.childNodes).forEach(function (n) {
+        if (n.nodeType === 3 && !n.nodeValue.trim()) { p.removeChild(n); return; }
+        var dot = n.nodeType === 3 && /^\s*\u00b7\s*$/.test(n.nodeValue);
+        if (dot && last) { p.removeChild(n); return; }
+        last = dot;
+      });
+    });
+  }
   paint();
   TL.roof = { calc: calc, state: st };
 })();
